@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Build Your First AI Project in 60 Minutes</title>
-<meta name="claude:search" content="Registration landing page for a free 60-minute AI project workshop aimed at final-year engineering students. Visitors register with name, college and email, get a personal referral link and code, and see a live referral leaderboard of top inviters. Resembles a hackathon signup page with a gamified referral/ambassador tracker.">
+<meta name="claude:search" content="Static registration landing page for a free 60-minute AI project workshop aimed at final-year and pre-final-year engineering students. Visitors fill a form (name, college, email, year) and get a personal referral link and WhatsApp share button. No shared backend; data stays only on the visitor's own device. Resembles a hackathon signup page.">
 <style>
 :root{
   --bg:#f7f7fb; --card:#ffffff; --text:#14141a; --sub:#5b5b66;
@@ -39,9 +39,9 @@ h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:14px 0 6px;}
 .chip{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:13px;}
 .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:18px;}
 label{display:block;font-size:13px;color:var(--sub);margin:12px 0 4px;}
-input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);
   background:transparent;color:var(--text);font-size:15px;}
-input:focus{outline:2px solid var(--accent);outline-offset:1px;}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;}
 button{cursor:pointer;border:none;border-radius:10px;font-weight:700;font-size:15px;padding:13px 18px;}
 .primary{background:var(--accent);color:#fff;width:100%;margin-top:16px;}
 .primary:disabled{opacity:.6;cursor:default;}
@@ -50,26 +50,24 @@ button{cursor:pointer;border:none;border-radius:10px;font-weight:700;font-size:1
 .success{display:none;}
 .linkbox{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
 .linkbox input{flex:1;min-width:180px;font-size:13px;}
-.lead{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);}
-.lead:last-child{border-bottom:none;}
-.rank{color:var(--sub);font-size:13px;width:22px;}
-.cnt{font-weight:700;color:var(--accent);}
 .small{font-size:12px;color:var(--sub);}
 .err{color:var(--accent2);font-size:13px;margin-top:8px;display:none;}
+ul.rules{margin:8px 0 0;padding-left:18px;}
+ul.rules li{margin-bottom:6px;font-size:13px;color:var(--sub);}
 footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px;}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <span class="badge">FREE · LIVE WORKSHOP</span>
+  <span class="badge">FREE &middot; LIVE WORKSHOP</span>
   <h1>Build Your First AI Project in 60 Minutes</h1>
-  <p class="sub">For final-year engineering students who want an AI project on their resume before placements, not another tutorial, a built thing.</p>
-  <div class="small" id="countdown" style="margin-bottom:16px;">Loading countdown…</div>
+  <p class="sub">For engineering students who want an AI project on their resume before placements, not another tutorial, a built thing.</p>
+  <div class="small" id="countdown" style="margin-bottom:16px;">Loading countdown&hellip;</div>
   <div class="meta">
-    <div class="chip">🕒 60 minutes</div>
-    <div class="chip">🎓 Final-year students</div>
-    <div class="chip">🏆 Certificate + referral rewards</div>
-    <div class="chip" id="seatChip">👥 — registered</div>
+    <div class="chip">&#128337; 60 minutes</div>
+    <div class="chip">&#127891; Final &amp; pre-final year</div>
+    <div class="chip">&#127942; Certificate + referral rewards</div>
+    <div class="chip">&#128101; Limited seats</div>
   </div>
 
   <div class="card" id="formCard">
@@ -82,7 +80,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px;}
     <label for="email">Email or WhatsApp number</label>
     <input id="email" placeholder="you@example.com or 9xxxxxxxxx">
     <label for="year">Year (optional)</label>
-    <select id="year" style="width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:15px;">
+    <select id="year">
       <option value="">Prefer not to say</option>
       <option value="3rd Year">3rd Year</option>
       <option value="4th Year">4th Year</option>
@@ -92,8 +90,8 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px;}
   </div>
 
   <div class="card success" id="successCard">
-    <strong>✅ You're in, <span id="doneName"></span>!</strong>
-    <div class="small" style="margin-top:4px;">Invite 3 friends and you'll jump the leaderboard below. Top inviter wins the reward pool.</div>
+    <strong>&#9989; You're in, <span id="doneName"></span>!</strong>
+    <div class="small" style="margin-top:4px;">Invite your friends with this link. Top 5 inviters by day 7 split the reward pool.</div>
     <div class="linkbox">
       <input id="myLink" readonly>
       <button class="ghost" id="copyBtn">Copy</button>
@@ -104,73 +102,43 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px;}
   </div>
 
   <div class="card">
-    <strong>🔥 Referral leaderboard</strong>
-    <div class="small" style="margin:4px 0 10px;">Live — refreshes as people join through your link.</div>
-    <div id="leaderList" class="small">Loading…</div>
+    <strong>How the referral program works</strong>
+    <ul class="rules">
+      <li>Everyone who registers gets a unique link with their own code.</li>
+      <li>Share it in your class or WhatsApp groups. Each friend who registers through your link counts as your referral.</li>
+      <li>Top 5 referrers by registrations get the reward pool, winners announced after the workshop.</li>
+    </ul>
   </div>
 
-  <footer>Built for the NxtWave Growth Challenge · data is shared with everyone viewing this page</footer>
+  <footer>Built for the NxtWave Growth Challenge</footer>
 </div>
 
 <script>
-let db = null, refCode = (location.hash || "").replace("#","").trim() || null;
-const WORKSHOP_DATE = new Date(Date.now() + 6*24*60*60*1000);
+let refCode = (location.hash || "").replace("#","").trim() || null;
 
-function tickCountdown(){
-  const el = document.getElementById("countdown");
-  const diff = WORKSHOP_DATE - Date.now();
-  if(diff <= 0){ el.textContent = "⏰ Workshop is live now"; return; }
-  const d = Math.floor(diff/86400000);
-  const h = Math.floor((diff%86400000)/3600000);
-  const m = Math.floor((diff%3600000)/60000);
-  el.textContent = `⏳ Seats close in ${d}d ${h}h ${m}m`;
-}
-setInterval(tickCountdown, 60000);
-
-function esc(s){ const d=document.createElement("div"); d.textContent=s==null?"":String(s); return d.innerHTML; }
 function genCode(name){
   const base=(name||"guest").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5) || "user";
   return base + Math.floor(1000+Math.random()*9000);
 }
 
-async function init(){
-  tickCountdown();
-  try{ db = await claude.use("db"); }catch(e){ db = null; }
-  if(!db){
-    document.getElementById("errMsg").textContent = "Live registration needs this artifact opened inside Claude with sharing on.";
-    document.getElementById("errMsg").style.display="block";
-  }
-  loadLeaderboard();
+const WORKSHOP_DATE = new Date(Date.now() + 6*24*60*60*1000);
+function tickCountdown(){
+  const el = document.getElementById("countdown");
+  const diff = WORKSHOP_DATE - Date.now();
+  if(diff <= 0){ el.textContent = "Workshop is live now"; return; }
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  el.textContent = "Seats close in " + d + "d " + h + "h " + m + "m";
 }
+tickCountdown();
+setInterval(tickCountdown, 60000);
 
-async function loadLeaderboard(){
-  const list = document.getElementById("leaderList");
-  if(!db){ list.textContent = "Leaderboard unavailable in this view."; return; }
-  try{
-    const res = await db.collection("registrations").get({limit:500});
-    const docs = (res && res.docs) || [];
-    document.getElementById("seatChip").textContent = "👥 " + docs.length + " registered";
-    const counts = {};
-    const names = {};
-    docs.forEach(d=>{
-      const data = d.data ? d.data() : d;
-      if(data.code) names[data.code] = data.name || "Someone";
-      if(data.referredBy){ counts[data.referredBy] = (counts[data.referredBy]||0) + 1; }
-    });
-    const ranked = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5);
-    if(ranked.length === 0){ list.innerHTML = "No referrals yet — be the first."; return; }
-    list.innerHTML = ranked.map(([code,n],i)=>
-      `<div class="lead"><span><span class="rank">#${i+1}</span> ${esc(names[code]||code)}</span><span class="cnt">${n} invite${n>1?'s':''}</span></div>`
-    ).join("");
-  }catch(e){
-    list.textContent = "Couldn't load leaderboard right now.";
-  }
-}
-
-document.getElementById("joinBtn").addEventListener("click", async ()=>{
+document.getElementById("joinBtn").addEventListener("click", ()=>{
   const name = document.getElementById("name").value.trim();
   const college = document.getElementById("college").value.trim();
   const email = document.getElementById("email").value.trim();
+  const year = document.getElementById("year").value;
   const errEl = document.getElementById("errMsg");
   errEl.style.display = "none";
   if(!name || !college || !email){
@@ -178,40 +146,22 @@ document.getElementById("joinBtn").addEventListener("click", async ()=>{
     errEl.style.display = "block";
     return;
   }
-  if(!db){
-    errEl.textContent = "Registration storage isn't available in this preview.";
-    errEl.style.display = "block";
-    return;
-  }
-  const btn = document.getElementById("joinBtn");
-  btn.disabled = true; btn.textContent = "Registering…";
-  const year = document.getElementById("year").value;
   const myCode = genCode(name);
   try{
-    await db.collection("registrations").doc(myCode).set({
-      name, college, email, year, code: myCode, referredBy: refCode, ts: Date.now()
-    });
-    document.getElementById("formCard").style.display = "none";
-    document.getElementById("successCard").style.display = "block";
-    document.getElementById("doneName").textContent = name;
-    const link = location.origin + location.pathname + "#" + myCode;
-    document.getElementById("myLink").value = link;
-    const waText = encodeURIComponent(`I just registered for "Build Your First AI Project in 60 Minutes", a free NxtWave workshop. Join me: ${link}`);
-    document.getElementById("waBtn").setAttribute("href", "https://wa.me/?text="+waText);
-    document.getElementById("copyBtn").onclick = async ()=>{
-      try{ await navigator.clipboard.writeText(link); document.getElementById("copyBtn").textContent="Copied!"; }
-      catch(e){}
-    };
-    loadLeaderboard();
-  }catch(e){
-    errEl.textContent = "That couldn't be saved — try again.";
-    errEl.style.display = "block";
-  }finally{
-    btn.disabled = false; btn.textContent = "Register free";
-  }
+    localStorage.setItem("workshop_registration", JSON.stringify({name, college, email, year, code: myCode, referredBy: refCode, ts: Date.now()}));
+  }catch(e){}
+  document.getElementById("formCard").style.display = "none";
+  document.getElementById("successCard").style.display = "block";
+  document.getElementById("doneName").textContent = name;
+  const link = location.origin + location.pathname + "#" + myCode;
+  document.getElementById("myLink").value = link;
+  const waText = encodeURIComponent('I just registered for "Build Your First AI Project in 60 Minutes", a free NxtWave workshop. Join me: ' + link);
+  document.getElementById("waBtn").setAttribute("href", "https://wa.me/?text="+waText);
+  document.getElementById("copyBtn").onclick = async ()=>{
+    try{ await navigator.clipboard.writeText(link); document.getElementById("copyBtn").textContent="Copied!"; }
+    catch(e){}
+  };
 });
-
-init();
 </script>
 </body>
 </html>
