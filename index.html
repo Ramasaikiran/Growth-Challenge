@@ -3,8 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Build Your First AI Project in 60 Minutes</title>
-<meta name="claude:search" content="Static registration landing page for a free 60-minute AI project workshop aimed at final-year and pre-final-year engineering students. Visitors fill a form (name, college, email, year) and get a personal referral link and WhatsApp share button. No shared backend; data stays only on the visitor's own device. Resembles a hackathon signup page.">
+<title>Build Your First AI Project in 60 Minutes | Free Live Workshop for Engineering Students</title>
+<meta name="description" content="Free 60-minute live workshop for final-year and pre-final-year engineering students. Build a real AI project, get a certificate, and win referral rewards. Limited seats.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ramasaikiran.github.io/Growth-Challenge/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Build Your First AI Project in 60 Minutes">
+<meta property="og:description" content="Free live workshop for engineering students. Build a real AI project in 60 minutes, get certified, invite friends and win rewards.">
+<meta property="og:url" content="https://ramasaikiran.github.io/Growth-Challenge/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Build Your First AI Project in 60 Minutes">
+<meta name="twitter:description" content="Free live workshop for engineering students. Build a real AI project in 60 minutes, get certified, invite friends and win rewards.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Build Your First AI Project in 60 Minutes",
+  "startDate": "2026-12-14T11:00:00+05:30",
+  "endDate": "2026-12-14T12:00:00+05:30",
+  "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": {
+    "@type": "VirtualLocation",
+    "url": "https://ramasaikiran.github.io/Growth-Challenge/"
+  },
+  "description": "Free 60-minute live workshop for engineering students to build a real AI project and get certified.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR",
+    "availability": "https://schema.org/InStock",
+    "url": "https://ramasaikiran.github.io/Growth-Challenge/"
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": "NxtWave"
+  }
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <style>
 :root{
   --bg:#f7f7fb; --card:#ffffff; --text:#14141a; --sub:#5b5b66;
@@ -45,7 +87,7 @@ input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;}
 button{cursor:pointer;border:none;border-radius:10px;font-weight:700;font-size:15px;padding:13px 18px;}
 .primary{background:var(--accent);color:#fff;width:100%;margin-top:16px;}
 .primary:disabled{opacity:.6;cursor:default;}
-.ghost{background:transparent;border:1px solid var(--border);color:var(--text);}
+.ghost{background:transparent;border:1px solid var(--border);color:var(--text);text-decoration:none;display:inline-block;}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
 .success{display:none;}
 .linkbox{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
@@ -54,6 +96,7 @@ button{cursor:pointer;border:none;border-radius:10px;font-weight:700;font-size:1
 .err{color:var(--accent2);font-size:13px;margin-top:8px;display:none;}
 ul.rules{margin:8px 0 0;padding-left:18px;}
 ul.rules li{margin-bottom:6px;font-size:13px;color:var(--sub);}
+#qrBox{margin-top:14px;background:#fff;display:inline-block;padding:10px;border-radius:10px;}
 footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px;}
 </style>
 </head>
@@ -97,8 +140,13 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px;}
       <button class="ghost" id="copyBtn">Copy</button>
     </div>
     <div class="row">
-      <a class="ghost" id="waBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;">Share on WhatsApp</a>
+      <a class="ghost" id="waBtn" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+      <button class="ghost" id="shareBtn" style="display:none;">Share anywhere</button>
+      <a class="ghost" id="icsBtn" href="#" download="ai-workshop.ics">Add to Calendar</a>
+      <a class="ghost" id="gcalBtn" href="#" target="_blank" rel="noopener">Google Calendar</a>
     </div>
+    <div class="small" style="margin-top:10px;">Scan or print this QR code for your college noticeboard, it's your personal invite link.</div>
+    <div id="qrBox"></div>
   </div>
 
   <div class="card">
@@ -121,7 +169,7 @@ function genCode(name){
   return base + Math.floor(1000+Math.random()*9000);
 }
 
-const WORKSHOP_DATE = new Date(Date.now() + 6*24*60*60*1000);
+const WORKSHOP_DATE = new Date("2026-12-14T11:00:00+05:30");
 function tickCountdown(){
   const el = document.getElementById("countdown");
   const diff = WORKSHOP_DATE - Date.now();
@@ -133,6 +181,10 @@ function tickCountdown(){
 }
 tickCountdown();
 setInterval(tickCountdown, 60000);
+
+function toICSDate(d){
+  return d.toISOString().replace(/[-:]/g,"").split(".")[0] + "Z";
+}
 
 document.getElementById("joinBtn").addEventListener("click", ()=>{
   const name = document.getElementById("name").value.trim();
@@ -155,12 +207,38 @@ document.getElementById("joinBtn").addEventListener("click", ()=>{
   document.getElementById("doneName").textContent = name;
   const link = location.origin + location.pathname + "#" + myCode;
   document.getElementById("myLink").value = link;
-  const waText = encodeURIComponent('I just registered for "Build Your First AI Project in 60 Minutes", a free NxtWave workshop. Join me: ' + link);
-  document.getElementById("waBtn").setAttribute("href", "https://wa.me/?text="+waText);
+
+  const shareText = 'I just registered for "Build Your First AI Project in 60 Minutes", a free NxtWave workshop. Join me: ' + link;
+  document.getElementById("waBtn").setAttribute("href", "https://wa.me/?text="+encodeURIComponent(shareText));
+
+  if(navigator.share){
+    const shareBtn = document.getElementById("shareBtn");
+    shareBtn.style.display = "inline-block";
+    shareBtn.onclick = ()=>{ navigator.share({title:"Build Your First AI Project in 60 Minutes", text:shareText, url:link}).catch(()=>{}); };
+  }
+
   document.getElementById("copyBtn").onclick = async ()=>{
     try{ await navigator.clipboard.writeText(link); document.getElementById("copyBtn").textContent="Copied!"; }
     catch(e){}
   };
+
+  const start = toICSDate(WORKSHOP_DATE);
+  const end = toICSDate(new Date(WORKSHOP_DATE.getTime()+60*60000));
+  const ics = "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:"+start+"\nDTEND:"+end+
+    "\nSUMMARY:Build Your First AI Project in 60 Minutes\nDESCRIPTION:Free NxtWave workshop. Your invite link: "+link+
+    "\nEND:VEVENT\nEND:VCALENDAR";
+  document.getElementById("icsBtn").setAttribute("href", "data:text/calendar;charset=utf-8,"+encodeURIComponent(ics));
+
+  const gcalStart = start, gcalEnd = end;
+  document.getElementById("gcalBtn").setAttribute("href",
+    "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Build Your First AI Project in 60 Minutes") +
+    "&dates=" + gcalStart + "/" + gcalEnd + "&details=" + encodeURIComponent("Free NxtWave workshop. Invite link: "+link));
+
+  try{
+    if(window.QRCode){
+      new QRCode(document.getElementById("qrBox"), {text: link, width:120, height:120});
+    }
+  }catch(e){}
 });
 </script>
 </body>
